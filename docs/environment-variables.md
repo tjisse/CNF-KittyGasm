@@ -25,6 +25,8 @@
 
 ## 2. Environment Variables (`LARP_*`)
 
+See the [DLSS 5 Neural Rendering guide](dlss5-neural-rendering.md) for the opt-in `LARP_DLSS5` setting and its runtime, stage and mode options.
+
 Set these in `Larp\bin\launch.ps1` (or in your shell before running `larp.exe run`):
 
 ### Input, Mouse & DualSense

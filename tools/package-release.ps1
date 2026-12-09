@@ -77,6 +77,17 @@ foreach ($k in $plumbing.Keys) {
     if ($k -like 'bin/shader-replace/*') { continue }                 # shaders come from the build below
     $files[$k] = $plumbing[$k]
 }
+# The v1.0.9 launch script resets inherited engine switches. Keep an explicit NR opt-in.
+if ($files.Contains('bin/launch.ps1')) {
+    $launch = [Text.Encoding]::UTF8.GetString($files['bin/launch.ps1'])
+    $reset = 'Get-ChildItem env:LARP_* | ForEach-Object { Remove-Item "env:$($_.Name)" }'
+    if ($launch.Contains($reset)) {
+        $keepNr = 'Get-ChildItem env:LARP_* | Where-Object { $_.Name -notmatch ''^LARP_DLSS5(?:_|$)'' } | ForEach-Object { Remove-Item "env:$($_.Name)" }'
+        $launch = $launch.Replace('# Only these switches: none taken over from the shell this is started in.',
+            '# Inherit DLSS 5 Neural Rendering options and apply the package defaults below.').Replace($reset, $keepNr)
+        $files['bin/launch.ps1'] = [Text.Encoding]::UTF8.GetBytes($launch)
+    }
+}
 $files['bin/larp.exe'] = [IO.File]::ReadAllBytes((Resolve-Path $LarpExe).Path)
 $files['CnfLauncher.exe'] = [IO.File]::ReadAllBytes((Resolve-Path $LauncherExe).Path)
 $files['BUILD.txt'] = [Text.Encoding]::ASCII.GetBytes("CNF-KittyGasm $tag ($Commit) - bin\larp.exe")

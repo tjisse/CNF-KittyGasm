@@ -42,6 +42,7 @@ developer or publisher.
 | **[Controls, Mouse & Keyboard, DualSense & Mods](docs/controls-and-input.md)** | Raw Input mouse capture, default PC GTA keys, custom [`controls.example.ini`](docs/controls.example.ini), native DualSense USB/BT, `mods\` loader |
 | **[Community FAQ (Q&A)](docs/faq.md)** | Why RAM/FPS is better (UMA), Ray Tracing & resolution defaults, 5–10 min 8 GB crash fix, Profile Inspector `victory.exe` mistake, building from source |
 | **[CLI & Environment Variables Reference](docs/environment-variables.md)** | Every `larp.exe` command and `LARP_*` environment switch |
+| **[DLSS 5 Neural Rendering](docs/dlss5-neural-rendering.md)** | Optional Neural Rendering with AMD FSR, setup and comparison with VIctory Bogdy |
 | **[Modding: Getting Started with ScriptHook VI](docs/modding.md)** | Install ScriptHook VI on larp, check that it runs, and write a first `.asi` plugin with its native SDK |
 | **[Contributing](./CONTRIBUTING.md)** | How to report bugs, propose fixes, and submit changes to the fork |
 | **[GPU Debugging & Profiling Tools](docs/gpu-tools.md)** | PIX, D3D12 debug layer & DRED, Nsight Graphics/Systems/Aftermath, Streamline, RenderDoc, Vulkan validation under Proton |

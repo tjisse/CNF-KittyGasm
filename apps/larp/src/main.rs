@@ -186,6 +186,9 @@ fn parse_budget_mb(value: &str) -> Result<u64, String> {
 }
 
 fn main() -> Result<()> {
+    if std::env::args_os().nth(1).is_some_and(|arg| arg == larp_hle::NR_ADAPTER_PROBE_ARG) {
+        return larp_hle::print_nr_adapters().map_err(anyhow::Error::msg);
+    }
     agility::choose();
     larp_core::logging::init();
     larp_tracy::thread_name("larp-main");

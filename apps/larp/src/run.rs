@@ -25,6 +25,9 @@ pub fn run(
     }
     // A title that relaunched itself: the old process must be gone first.
     larp_hle::modules::lifecycle::wait_for_previous();
+    if execute {
+        larp_hle::neural::log_configuration();
+    }
     let cfg = larp_core::Config::load()?;
     let original = std::fs::read(exe).with_context(|| format!("reading {}", exe.display()))?;
     let prepared = larp_loader::prepare(&original)?;
@@ -291,9 +294,9 @@ pub fn run(
     crate::mods::title_mapped(image.base(), image.info().size_of_image as u64, exe);
     // SAFETY: imports are bound; from here on we run title code.
     let main = unsafe { Arc::new(image).spawn_main(dlls, larp_hle::modules::placement::title_thread)? };
-    let code = main
-        .join()
-        .map_err(|_| anyhow::anyhow!("title main thread panicked"))??;
+    let exit = main.join();
+    larp_hle::neural::shutdown();
+    let code = exit.map_err(|_| anyhow::anyhow!("title main thread panicked"))??;
     if larp_hle::modules::gameinput::stop_playstation_rumble() {
         std::thread::sleep(std::time::Duration::from_millis(40));
     }
